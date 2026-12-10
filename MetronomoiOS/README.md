@@ -91,8 +91,9 @@ tener 3 apps instaladas así a la vez.
 3. Selecciona el target **NovaMetronome** → pestaña **Signing & Capabilities**:
    - **Team**: tu *Personal Team*.
    - **Bundle Identifier**: cámbialo por uno tuyo y único, por ejemplo
-     `com.tunombre.novametronome`. El que trae el proyecto, `com.zindokar.novametronome`,
-     ya está registrado y Xcode no te dejará usarlo.
+     `com.tunombre.novametronome`. Los identificadores son únicos en todo Apple: si
+     `com.zindokar.novametronome` ya está registrado en otra cuenta, Xcode no te dejará
+     usarlo con la tuya.
 4. Conecta el iPhone, elígelo arriba como destino y pulsa **Run** (⌘R).
 5. La primera vez, haz los pasos 5 y 6 de la opción A (confiar en el desarrollador y activar
    el Modo de desarrollador) y vuelve a pulsar **Run**.
