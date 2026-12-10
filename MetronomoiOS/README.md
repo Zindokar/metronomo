@@ -62,6 +62,13 @@ idiomas, define la carpeta de salida:
 TEST_RUNNER_SNAPSHOT_DIR=/tmp/capturas xcodebuild -project MetronomoiOS/NovaMetronome.xcodeproj -scheme NovaMetronome -destination "platform=iOS Simulator,name=iPhone 17" test -only-testing:NovaMetronomeTests/LayoutSnapshotTests
 ```
 
+Las capturas de la App Store (1320×2868, 6,9") se regeneran igual con `StoreScreenshotTests`;
+las actuales están en `AppStore/capturas/` y los textos de la ficha en `AppStore/ficha.md`:
+
+```bash
+TEST_RUNNER_STORE_SCREENSHOT_DIR="$PWD/MetronomoiOS/AppStore/capturas" xcodebuild -project MetronomoiOS/NovaMetronome.xcodeproj -scheme NovaMetronome -destination "platform=iOS Simulator,name=iPhone 17" test -only-testing:NovaMetronomeTests/StoreScreenshotTests
+```
+
 ## Instalarla en un iPhone
 
 Con un Apple ID gratuito, la app firmada caduca a los **7 días**; después hay que volver a

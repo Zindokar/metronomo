@@ -144,6 +144,16 @@ final class AudioController {
         }
     }
 
+    #if DEBUG
+    /// Solo para las capturas de la App Store: muestra la interfaz como si estuviera
+    /// sonando, sin arrancar el audio. No existe en la compilación Release.
+    func showPlayingStateForScreenshot(beat: Int, sub: Int) {
+        isPlaying = true
+        currentBeat = beat
+        currentSub = sub
+    }
+    #endif
+
     // MARK: Interrupciones y cambios de ruta
 
     private func registerNotifications() {
