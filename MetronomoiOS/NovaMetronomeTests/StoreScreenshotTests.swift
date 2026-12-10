@@ -4,12 +4,13 @@ import Testing
 import UIKit
 @testable import NovaMetronome
 
-/// Capturas para la App Store: pantalla de 6,9" (1320 × 2868 px), en los tres idiomas.
+/// Capturas de iPhone para la App Store: 1206 × 2622 px (402 × 874 pt a @3x), en los tres idiomas.
+/// Las del iPhone Duo (cerrado y abierto) se sacan del simulador del Duo: véase el README.
 ///
 /// Solo se ejecuta si se define STORE_SCREENSHOT_DIR, por ejemplo:
 ///   TEST_RUNNER_STORE_SCREENSHOT_DIR=/tmp/capturas xcodebuild test … \
 ///     -only-testing:NovaMetronomeTests/StoreScreenshotTests
-/// El simulador tiene que ser de escala @3x (cualquier iPhone Pro o Pro Max).
+/// La imagen se dibuja siempre a @3x, sea cual sea el simulador.
 @MainActor
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["STORE_SCREENSHOT_DIR"] != nil))
 struct StoreScreenshotTests {
@@ -54,18 +55,30 @@ struct StoreScreenshotTests {
 
         let windowScene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
         let window = UIWindow(windowScene: windowScene)
-        window.frame = CGRect(x: 0, y: 0, width: 440, height: 956)
+        window.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
         window.overrideUserInterfaceStyle = .dark
         window.rootViewController = host
         window.isHidden = false
         window.layoutIfNeeded()
-        // Margen seguro de un iPhone de 6,9" (isla dinámica arriba, indicador de inicio abajo).
-        let inherited = window.safeAreaInsets
-        host.additionalSafeAreaInsets = UIEdgeInsets(top: 62 - inherited.top, left: 0,
-                                                     bottom: 34 - inherited.bottom, right: 0)
-        host.view.setNeedsLayout()
-        host.view.layoutIfNeeded()
+        // Margen seguro de un iPhone de 6,3" (isla dinámica arriba, indicador de inicio abajo).
+        // El margen que hereda la ventana depende del simulador (en el iPhone Duo cerrado la
+        // cámara deja uno a la derecha) y no es definitivo hasta después de maquetar, así que se
+        // mide el margen real y se corrige hasta que coincide con el deseado.
+        let desired = UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0)
+        for _ in 0..<3 {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+            let actual = host.view.safeAreaInsets
+            let extra = host.additionalSafeAreaInsets
+            host.additionalSafeAreaInsets = UIEdgeInsets(
+                top: extra.top + desired.top - actual.top,
+                left: extra.left + desired.left - actual.left,
+                bottom: extra.bottom + desired.bottom - actual.bottom,
+                right: extra.right + desired.right - actual.right)
+            host.view.setNeedsLayout()
+            host.view.layoutIfNeeded()
+        }
         RunLoop.main.run(until: Date().addingTimeInterval(0.4))
+        #expect(host.view.safeAreaInsets == desired)
 
         let format = UIGraphicsImageRendererFormat()
         format.scale = 3

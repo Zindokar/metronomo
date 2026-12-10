@@ -62,12 +62,31 @@ idiomas, define la carpeta de salida:
 TEST_RUNNER_SNAPSHOT_DIR=/tmp/capturas xcodebuild -project MetronomoiOS/NovaMetronome.xcodeproj -scheme NovaMetronome -destination "platform=iOS Simulator,name=iPhone 17" test -only-testing:NovaMetronomeTests/LayoutSnapshotTests
 ```
 
-Las capturas de la App Store (1320×2868, 6,9") se regeneran igual con `StoreScreenshotTests`;
-las actuales están en `AppStore/capturas/` y los textos de la ficha en `AppStore/ficha.md`:
+Las capturas de la App Store están en `AppStore/capturas/` (los textos de la ficha, en
+`AppStore/ficha.md`), en tres carpetas, cada una con 3 escenas en español, inglés y portugués:
+
+| Carpeta | Pantalla | Tamaño |
+|---|---|---|
+| `iphone/` | iPhone de 6,3" | 1206 × 2622 |
+| `duo-cerrado/` | iPhone Duo cerrado | 1398 × 2034 |
+| `duo-abierto/` | iPhone Duo abierto, en vertical | 2007 × 2853 |
+
+Las de iPhone se dibujan con `StoreScreenshotTests`:
 
 ```bash
-TEST_RUNNER_STORE_SCREENSHOT_DIR="$PWD/MetronomoiOS/AppStore/capturas" xcodebuild -project MetronomoiOS/NovaMetronome.xcodeproj -scheme NovaMetronome -destination "platform=iOS Simulator,name=iPhone 17" test -only-testing:NovaMetronomeTests/StoreScreenshotTests
+TEST_RUNNER_STORE_SCREENSHOT_DIR="$PWD/MetronomoiOS/AppStore/capturas/iphone" xcodebuild -project MetronomoiOS/NovaMetronome.xcodeproj -scheme NovaMetronome -destination "platform=iOS Simulator,name=iPhone 17" test -only-testing:NovaMetronomeTests/StoreScreenshotTests
 ```
+
+Las del iPhone Duo se sacan del propio simulador, para que salgan tal y como las muestra el
+sistema (con la cámara de la pantalla exterior a la derecha). Instala la compilación Debug en un
+simulador «iPhone Duo» y, con el Duo cerrado, ejecuta:
+
+```bash
+MetronomoiOS/AppStore/capturar-duo.sh UDID_DEL_DUO 1 MetronomoiOS/AppStore/capturas/duo-cerrado
+```
+
+Después ábrelo, gíralo a vertical (la pantalla abierta es horizontal de forma natural) y ejecuta
+lo mismo con la pantalla `3` y la carpeta `duo-abierto`.
 
 ## Instalarla en un iPhone
 
