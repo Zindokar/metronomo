@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyLists-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Claves que Xcode no genera solo; el resto sale de los ajustes INFOPLIST_KEY_* del proyecto.
+	     Sin esta lista, iOS no sabría que la app está en español (el idioma de origen no
+	     genera es.lproj) y un usuario con español y luego inglés la vería en inglés. -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>es</string>
+		<string>en</string>
+		<string>pt</string>
+	</array>
+</dict>
+</plist>
